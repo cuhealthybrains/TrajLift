@@ -1,0 +1,31 @@
+# Transformer+Time Baseline - Extra Extra Small Configuration
+# For tiny datasets or extreme resource constraints
+#
+# Anchor: node_embed_dim=8, batch_size=16
+# Estimated params: ~8K
+
+model_name: transformer
+
+# Model hyperparameters (xxs)
+node_embed_dim: 8         # Keep same as xs
+time_embed_dim: 4         # Keep same as xs
+hidden_dim: 16            # xs (32) - 16
+num_layers: 2             # Keep 2 layers
+num_heads: 2              # Keep 2 heads (head_dim=8)
+ff_dim: 32                # 2x hidden_dim
+dropout: 0.1
+max_len: 128
+
+# Optimizer hyperparameters
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+scheduler: plateau
+scheduler_patience: 5
+
+# Training hyperparameters
+max_epochs: 100
+patience: 10
+batch_size: 16            # Anchor
+num_workers: 8
+classifier_type: mlp

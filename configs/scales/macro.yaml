@@ -1,0 +1,43 @@
+# Scale-subset ablation: {macro}
+# Diffusion times are set from the spectrum, not tuned per subset.
+model_name: proposed
+num_classes: 2
+num_levels: 1
+dropout: 0.1
+substrate:
+  type: spectral
+  hidden_dim: 16
+  learnable_adjacency: false
+trajectory:
+  lifter_type: diffusion
+  hidden_dim: 16
+  num_scales: 3
+  time_modulated: true
+  latency_max: 20.0
+  use_log_time: true
+  time_residual: true
+  adaptive_init: true
+  seq_encoder:
+    type: lstm
+    num_layers: 2
+    hidden_dim: 16
+    dropout: 0.1
+  selected_scales:
+  - 2
+fusion:
+  order: time_first
+  type: attention
+  hidden_dim: 16
+classifier:
+  type: linear
+  hidden_dim: 16
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+scheduler: null
+scheduler_patience: 5
+max_epochs: 100
+patience: 10
+batch_size: 16
+num_workers: 8
+class_weights: auto

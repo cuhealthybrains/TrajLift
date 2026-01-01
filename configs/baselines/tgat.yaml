@@ -1,0 +1,32 @@
+# TGAT Baseline - Extra Extra Small Configuration
+# For tiny datasets or extreme resource constraints
+#
+# Anchor: node_embed_dim=8, batch_size=16
+# Estimated params: ~5K
+
+model_name: tgat
+
+# Model hyperparameters (xxs)
+node_embed_dim: 8         # Keep same as xs
+time_embed_dim: 4         # Keep same as xs
+hidden_dim: 16            # xs (32) - 16
+num_layers: 2             # Keep 2 layers
+num_heads: 2              # Keep 2 heads
+dropout: 0.1
+
+# Optimizer hyperparameters
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+scheduler: plateau
+scheduler_patience: 5
+
+# Training hyperparameters
+max_epochs: 100
+patience: 10
+batch_size: 16            # Anchor
+num_workers: 8
+classifier_type: mlp
+
+# Data filtering (TGAT requires trajectories with at least 2 nodes for edges)
+min_length: 2

@@ -1,0 +1,30 @@
+# TrajGAT+ Baseline - Extra Extra Small Configuration
+# TrajGAT with Time2Vec encoding added
+# For tiny datasets or extreme resource constraints
+#
+# Anchor: embed_dim=8, batch_size=16
+# Estimated params: ~5K
+
+model_name: trajgat
+
+# Model hyperparameters (xxs)
+embed_dim: 8              # Keep same as xs
+hidden_dim: 16            # xs (32) - 16
+time_embed_dim: 4         # Keep same as xs - Time2Vec for temporal patterns
+num_gat_layers: 2         # Keep 2 layers
+num_heads: 2              # Keep 2 heads (head_dim=8)
+dropout: 0.1
+
+# Optimizer hyperparameters
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+scheduler: plateau
+scheduler_patience: 5
+
+# Training hyperparameters
+max_epochs: 100
+patience: 10
+batch_size: 16            # Anchor
+num_workers: 8
+classifier_type: mlp

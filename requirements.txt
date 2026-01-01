@@ -1,0 +1,11 @@
+# Versions used for the reported results. Later releases will very likely work,
+# but the bimodal behaviour of several baselines on these benchmarks means a
+# different BLAS or cuDNN build can move individual cells noticeably, so pin
+# these if you want to match the numbers in the README exactly.
+torch==2.1.1
+torch-geometric==2.6.1
+pytorch-lightning==2.6.0
+torchmetrics==1.8.2
+numpy==1.26.4
+scikit-learn==1.4.0
+PyYAML==6.0.1

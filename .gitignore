@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.log
+
+# Anchored to the repository root on purpose: an unanchored "data/" also
+# matches src/data/, which is source code.
+/data/
+/exp*/

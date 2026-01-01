@@ -1,0 +1,28 @@
+# GAT+Seq Baseline - Extra Extra Small Configuration
+# Architecture: GAT on hierarchy-only graph (tree structure) + Time2Vec + LSTM
+
+model_name: gat_seq
+
+# Model hyperparameters (xxs)
+node_embed_dim: 8
+hidden_dim: 16
+time_embed_dim: 4
+num_gnn_layers: 2
+num_heads: 2              # GAT attention heads
+use_lstm: true
+lstm_layers: 1
+dropout: 0.1
+
+# Optimizer hyperparameters
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+scheduler: plateau
+scheduler_patience: 5
+
+# Training hyperparameters
+max_epochs: 100
+patience: 10
+batch_size: 16
+num_workers: 8
+classifier_type: mlp

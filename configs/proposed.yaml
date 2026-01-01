@@ -1,0 +1,52 @@
+# Time Residual + LSTM + Log Time
+# Z_time = Z_mod - Z_base isolates pure time signal
+# Identity Highway fusion: micro as highway, meso/macro add context
+# φ(δ) = log(1 + δ) for time transform
+
+model_name: proposed
+num_classes: 2
+num_levels: 1
+dropout: 0.1
+
+substrate:
+  type: spectral
+  hidden_dim: 16
+  learnable_adjacency: false
+
+trajectory:
+  lifter_type: diffusion
+  hidden_dim: 16
+  num_scales: 3
+  time_modulated: true
+  latency_max: 20.0
+  use_log_time: true           # Log transform: log(1+t)
+  time_residual: true          # NEW: Enable time residual [Z_mod || Z_time]
+  adaptive_init: true
+  seq_encoder:
+    type: lstm
+    num_layers: 2
+    hidden_dim: 16
+    dropout: 0.1
+
+fusion:
+  order: time_first
+  type: attention
+  hidden_dim: 16
+
+classifier:
+  type: linear
+  hidden_dim: 16
+
+learning_rate: 0.001
+weight_decay: 0.0001
+optimizer: adam
+scheduler: null
+scheduler_patience: 5
+
+max_epochs: 100
+patience: 10
+batch_size: 16
+num_workers: 8
+
+# Auto-compute class weights (inverse frequency)
+class_weights: auto
