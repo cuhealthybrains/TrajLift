@@ -1,6 +1,10 @@
-# Synthetic experiments
+# TrajLift
 
-Code accompanying the synthetic experiments in the paper.
+**Lifting Memory Recall Trajectories with Latency-Modulated Heat Diffusion**
+
+[arXiv](https://arxiv.org/abs/2611.12197) · [PDF](https://arxiv.org/pdf/2611.12197) · [BibTeX](#citation)
+
+This repository contains the code for the synthetic experiments in the paper.
 
 ## Setup
 
@@ -24,7 +28,7 @@ hours; `--nj` scales it down close to linearly.
 ## Layout
 
 ```
-run.sh                          five stages, from data generation to tables
+run.sh                          six stages, from data generation to tables
 local/
   generate_data.py              builds the three ST-XOR variants
   train.py                      training entry point
@@ -41,4 +45,18 @@ src/
   models/proposed/              the proposed model
   models/baselines/             the eight baselines
   trainer.py                    LightningModule wrapper and model registry
+```
+
+## Citation
+
+```bibtex
+@misc{kang2026trajliftliftingmemoryrecall,
+  title = {{TrajLift}: Lifting Memory Recall Trajectories with Latency-Modulated Heat Diffusion},
+  author = {Jiawen Kang and Jinchao Li and Mingyu Cui and Junan Li and Xixin Wu and Helen Meng},
+  year = {2026},
+  eprint = {2611.12197},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  url = {https://arxiv.org/abs/2611.12197}
+}
 ```
